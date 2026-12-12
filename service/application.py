@@ -3,6 +3,7 @@ from collections.abc import Callable, Mapping
 import json
 import re
 import sqlite3
+from threading import Condition
 
 from .codec import encode, payload_hash
 from .errors import ServiceError
@@ -12,11 +13,38 @@ REQUEST_ID = re.compile(r"[A-Za-z0-9._:-]{1,128}\Z")
 Action = Callable[[sqlite3.Connection, dict], dict]
 
 
+class FairLock:
+    """First-come-first-served lock: a queued writer waits one turn instead of
+    losing re-acquisition races or oversleeping in SQLite's busy backoff."""
+
+    def __init__(self):
+        self.condition = Condition()
+        self.next_ticket = 0
+        self.serving = 0
+
+    def __enter__(self):
+        with self.condition:
+            ticket = self.next_ticket
+            self.next_ticket += 1
+            while ticket != self.serving:
+                self.condition.wait()
+        return self
+
+    def __exit__(self, *exc):
+        with self.condition:
+            self.serving += 1
+            self.condition.notify_all()
+
+
 class Application:
     def __init__(self, path, configure, actions: Mapping[str, Action], replay_actions=None):
         self.storage = Storage(path, configure)
         self.actions = dict(actions)
         self.replay_actions = set(self.actions if replay_actions is None else replay_actions)
+        # Serialize writers in-process so a queued caller is served in arrival
+        # order within one transaction's time. Cross-process contention still
+        # falls back to the SQLite busy timeout.
+        self.writes = FairLock()
 
     def dispatch(self, action, data, request_id=None):
         operation = self.actions.get(action)
@@ -27,7 +55,7 @@ class Application:
         if action not in self.replay_actions:
             request_id = None  # Recheck volatile state and permission changes.
         digest = payload_hash(data)
-        with self.storage.connection() as db:
+        with self.writes, self.storage.connection() as db:
             try:
                 with self.storage.transaction(db):
                     if request_id is not None:

@@ -350,5 +350,141 @@
       "epoch": 1,
       "at": 129
     }
+  },
+  {
+    "action": "open-attendance-session",
+    "data": {
+      "session": "assembly-12",
+      "east": 10,
+      "west": 20,
+      "at": 60
+    },
+    "expect": {
+      "opened": true,
+      "generation": 1
+    }
+  },
+  {
+    "action": "ingest-attendance-signback",
+    "data": {
+      "session": "assembly-12",
+      "hall": "east",
+      "slip": "e-1",
+      "arrived": true,
+      "at": 70
+    },
+    "expect": {
+      "recorded": true,
+      "generation": 1
+    }
+  },
+  {
+    "action": "ingest-attendance-signback",
+    "data": {
+      "session": "assembly-12",
+      "hall": "east",
+      "slip": "e-2",
+      "arrived": true,
+      "at": 70
+    },
+    "expect": {
+      "recorded": true
+    }
+  },
+  {
+    "action": "ingest-attendance-signback",
+    "data": {
+      "session": "assembly-12",
+      "hall": "west",
+      "slip": "w-1",
+      "arrived": true,
+      "at": 70
+    },
+    "expect": {
+      "recorded": true
+    }
+  },
+  {
+    "action": "ingest-attendance-signback",
+    "data": {
+      "session": "assembly-12",
+      "hall": "west",
+      "slip": "w-2",
+      "arrived": false,
+      "at": 70
+    },
+    "expect": {
+      "recorded": true
+    }
+  },
+  {
+    "action": "take-arrival-board",
+    "data": {
+      "session": "assembly-12",
+      "cutoff": 80
+    },
+    "expect": {
+      "version": 1,
+      "conclusion": "final",
+      "publishable": true,
+      "created": true
+    }
+  },
+  {
+    "action": "ingest-attendance-signback",
+    "data": {
+      "session": "assembly-12",
+      "hall": "east",
+      "slip": "e-3",
+      "arrived": false,
+      "at": 75
+    },
+    "expect": {
+      "recorded": true
+    }
+  },
+  {
+    "action": "take-arrival-board",
+    "data": {
+      "session": "assembly-12",
+      "cutoff": 80
+    },
+    "expect": {
+      "version": 1,
+      "created": false
+    }
+  },
+  {
+    "action": "take-arrival-board",
+    "data": {
+      "session": "assembly-12",
+      "cutoff": 90
+    },
+    "expect": {
+      "version": 2,
+      "created": true
+    }
+  },
+  {
+    "action": "rotate-attendance-terminal",
+    "data": {
+      "session": "assembly-12",
+      "expected_generation": 1,
+      "at": 95
+    },
+    "expect": {
+      "generation": 2
+    }
+  },
+  {
+    "action": "read-arrival-board",
+    "data": {
+      "session": "assembly-12",
+      "version": 1
+    },
+    "expect": {
+      "version": 1,
+      "generation": 1
+    }
   }
 ]

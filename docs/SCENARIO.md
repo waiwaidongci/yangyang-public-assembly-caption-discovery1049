@@ -21,3 +21,11 @@
 | 15 | `suggest-caption-topic` | `selected` |
 | 16 | `ingest-topic-minute-stats` | HTTP 409 |
 | 17 | `sample-outcomes` | 业务成功 |
+| 18 | `open-attendance-session` | `opened`、`generation` |
+| 19–22 | `ingest-attendance-signback` | `recorded`、`generation` |
+| 23 | `take-arrival-board` | `version`、`conclusion`、`publishable`、`created` |
+| 24 | `ingest-attendance-signback` | `recorded` |
+| 25 | `take-arrival-board` | 同截止时刻命中冻结牌，`created` 为 false |
+| 26 | `take-arrival-board` | 新截止时刻产生 `version` 2，晚到回签进入此牌 |
+| 27 | `rotate-attendance-terminal` | `generation` 2 |
+| 28 | `read-arrival-board` | 旧牌版本 1 仍显示当时数字与来源代际 1 |
