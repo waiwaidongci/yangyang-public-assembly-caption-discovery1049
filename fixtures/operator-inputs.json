@@ -1,0 +1,97 @@
+{
+  "edition": {
+    "name": "opening-edition",
+    "baseline": "budget-minutes",
+    "ttl": 90,
+    "budget": 175,
+    "min_sample": 1,
+    "scope_floor": 1,
+    "holdout_bp": 10000,
+    "entries": [
+      {
+        "key": "budget-minutes",
+        "label": "budget-minutes public output",
+        "topics": [
+          "walk"
+        ],
+        "channels": [
+          "east"
+        ],
+        "language": "en",
+        "min_seconds": 30,
+        "outreach": 5
+      },
+      {
+        "key": "walkability-minutes",
+        "label": "walkability-minutes public output",
+        "topics": [
+          "walk",
+          "lighting"
+        ],
+        "channels": [
+          "east"
+        ],
+        "language": "en",
+        "min_seconds": 45,
+        "outreach": 45
+      },
+      {
+        "key": "partial-row"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "scope": "council-listening",
+      "key": "budget-minutes",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 1,
+      "at": 100,
+      "payload": {
+        "seen": 50,
+        "distinct": 36,
+        "line_total": 25,
+        "timed": 22,
+        "suppressed": 3
+      }
+    },
+    {
+      "scope": "council-listening",
+      "key": "walkability-minutes",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 2,
+      "at": 100,
+      "payload": {
+        "seen": 12,
+        "distinct": 10,
+        "line_total": 20,
+        "timed": 18,
+        "suppressed": 2,
+        "duplicate": 2
+      }
+    }
+  ],
+  "request": {
+    "scope": "council-listening",
+    "at": 110,
+    "receipt": "result-1",
+    "channel": "east",
+    "wanted": [
+      "walk",
+      "lighting"
+    ],
+    "languages": [
+      "en"
+    ],
+    "seconds": 120,
+    "previous": [
+      "permits-minutes"
+    ]
+  },
+  "disagreement": {
+    "duplicate": 8
+  },
+  "expected_cause": "reader_cardinality"
+}
